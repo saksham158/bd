@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Happy Birthday</title>
+</head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#120f1f;
+  color:#fff;
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  transition:background-image 1s ease-in-out;
+}
+
+.overlay{
+  text-align:center;
+  background:rgba(18,15,31,0.65);
+  padding:50px;
+  border-radius:25px;
+  backdrop-filter:blur(10px);
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:4rem;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,#ff9ecf,#c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  opacity:0.85;
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:12px 30px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ff9ecf,#c084fc);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin:10px;
+  display:inline-block;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(255,158,207,0.4);
+}
+
+/* GALLERY */
+.gallery-section{
+  padding:100px 8%;
+  text-align:center;
+  background:#1a1628;
+}
+
+.gallery-section h2{
+  font-size:2.5rem;
+  margin-bottom:50px;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:20px;
+  transition:0.4s;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* MESSAGE */
+.message{
+  padding:100px 8%;
+  text-align:center;
+  background:#120f1f;
+}
+
+.message h2{
+  font-size:2.5rem;
+  margin-bottom:30px;
+}
+
+.message p{
+  max-width:600px;
+  margin:auto;
+  opacity:0.8;
+  line-height:1.7;
+}
+
+/* Falling petals container */
+.petals{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+
+.petal{
+  position:absolute;
+  top:-10px;
+  width:20px;
+  height:20px;
+  background:radial-gradient(circle,#ff9ecf,#c084fc);
+  border-radius:50%;
+  opacity:0.7;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{
+    font-size:2.5rem;
+  }
+}
+
+.next-btn{
+  margin-top:60px;
+  display:inline-block;
+}
+
+</style>
+
+<body>
+
+    <!-- HERO SECTION -->
+
+    <body>
+
+        <div class="petals" id="petals"></div>
+
+        <section class="hero">
+            <div class="overlay">
+                <h1>Happy Birthday 💖</h1>
+                <h2>JANAN 💖</h2>
+                <p>You deserve something magical today.</p>
+                <h5>SCROLL DOWN👇</h5>
+            </div>
+        </section>
+
+
+        <!-- GALLERY -->
+        <section id="gallery" class="gallery-section">
+            <h2>Memories</h2>
+
+            <div class="gallery">
+                <img src="1.jpeg">
+                <img src="2.jpeg">
+                <img src="3.jpeg">
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGE -->
+        <section class="message">
+            <h2> 💖 A Note For You 💖</h2>
+            <p>
+                Надеюсь, этот год принесет тебе счастье, успех,
+
+и все, чего действительно заслуживает твое сердце.
+Ты делаешь жизнь ярче просто тем, что ты есть.
+            </p>
+        </section>
+
+        <script>
+            // Background slideshow
+const hero = document.querySelector(".hero");
+
+const images = [
+  "images/bg1.jpg",
+  "images/bg2.jpg",
+  "images/bg3.jpg"
+];
+
+let current = 0;
+
+function changeBackground(){
+  hero.style.backgroundImage = `url(${images[current]})`;
+  current = (current + 1) % images.length;
+}
+
+changeBackground();
+setInterval(changeBackground, 5000);
+
+// Falling petals
+const petalsContainer = document.getElementById("petals");
+
+function createPetal(){
+  const petal = document.createElement("div");
+  petal.classList.add("petal");
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+  petal.style.opacity = Math.random();
+
+  petalsContainer.appendChild(petal);
+
+  setTimeout(()=>{
+    petal.remove();
+  },10000);
+}
+
+setInterval(createPetal, 300);
+
+        </script>
+    </body>
+
+</html>
